@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #000000;
+  --text-main: #ffffff;
+  
+  /* Dynamic HSL Variables */
+  --theme-hue: 217; 
+  --theme-sat: 91%;
+  --theme-light: 60%;
+
+  /* Calculated Colors */
+  --primary: hsl(var(--theme-hue), 90%, 60%);
+}
+
+/* Base Body Styles */
+body {
+  margin: 0;
+  background-color: #f9fafb;
+  color: #111827;
+  min-height: 100vh;
+  min-height: 100dvh; 
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden; /* Prevent horizontal scroll during animations */
+}
+.dark body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* =========================================
+   PROFESSIONAL MESH GLASS ENGINE
+   ========================================= */
+
+/* 1. BACKGROUNDS: The Key to Real Glass */
+
+/* Dark Mode: "Deep Space" Mesh */
+html.glass-mode body {
+  background-color: #000000;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%), /* Subtle Blue Top Left */
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%), /* Subtle Pink Top Right */
+    radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 50%), /* Subtle Blue Bottom Right */
+    radial-gradient(at 0% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%); /* Subtle Pink Bottom Left */
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  color: white;
+}
+
+/* Light Mode: "Silver Flow" Mesh */
+html.glass-mode.light body {
+  background-color: #ffffff;
+  background-image: 
+    radial-gradient(at 40% 20%, rgba(147, 197, 253, 0.2) 0px, transparent 50%), /* Soft Blue */
+    radial-gradient(at 80% 0%, rgba(238, 242, 255, 0.5) 0px, transparent 50%), /* Soft White */
+    radial-gradient(at 0% 50%, rgba(196, 181, 253, 0.2) 0px, transparent 50%), /* Soft Purple */
+    linear-gradient(to bottom right, #f8fafc, #f1f5f9); /* Clean Base */
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  color: #111827;
+}
+
+/* NEUTRAL / DEFAULT OVERRIDES (The "Pro" Look) */
+html.glass-mode.theme-default body {
+  background-image: 
+    radial-gradient(at 50% 0%, rgba(255, 255, 255, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(50, 50, 50, 0.3) 0px, transparent 50%),
+    radial-gradient(at 100% 50%, rgba(50, 50, 50, 0.3) 0px, transparent 50%);
+  background-color: #050505;
+}
+
+html.glass-mode.light.theme-default body {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(0, 0, 0, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 0, 0, 0.05) 0px, transparent 50%);
+  background-color: #f3f4f6;
+}
+
+
+/* 2. THE GLASS CARDS (Crisp & Readable) */
+
+/* Global Glass Base */
+html.glass-mode .bg-white,
+html.glass-mode .dark\:bg-\[\#1c1c1e\],
+html.glass-mode .dark\:bg-black,
+html.glass-mode .bg-black,
+html.glass-mode .mobile-nav-pill,
+html.glass-mode aside,
+html.glass-mode .glass-fab {
+  backdrop-filter: blur(25px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+  border: none !important;
+  position: relative;
+  z-index: 10;
+}
+
+/* DARK MODE GLASS */
+html.glass-mode:not(.light) .bg-white,
+html.glass-mode:not(.light) .dark\:bg-\[\#1c1c1e\],
+html.glass-mode:not(.light) .glass-fab,
+html.glass-mode:not(.light) aside {
+  background-color: rgba(18, 18, 23, 0.6) !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 10px 30px -10px rgba(0,0,0,0.5) !important;
+  color: white !important;
+}
+
+/* LIGHT MODE GLASS */
+html.glass-mode.light .bg-white,
+html.glass-mode.light .dark\:bg-\[\#1c1c1e\],
+html.glass-mode.light .mobile-nav-pill,
+html.glass-mode.light aside {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 1.0),
+    0 10px 30px -5px rgba(0, 0, 0, 0.05) !important;
+  color: #000000 !important;
+}
+
+
+/* 3. TRANSPARENT MOBILE NAV & SIDEBAR */
+html.glass-mode .mobile-nav-pill,
+html.glass-mode aside {
+   backdrop-filter: blur(40px) !important;
+}
+html.glass-mode.light .mobile-nav-pill,
+html.glass-mode.light aside {
+  background-color: rgba(255, 255, 255, 0.4) !important;
+}
+html.glass-mode:not(.light) .mobile-nav-pill,
+html.glass-mode:not(.light) aside {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+
+/* 4. TEXT & UI ELEMENTS */
+html.glass-mode:not(.light) .text-gray-900 { color: #ffffff !important; }
+html.glass-mode:not(.light) .text-gray-500 { color: rgba(255,255,255,0.6) !important; }
+html.glass-mode:not(.light) .text-gray-400 { color: rgba(255,255,255,0.4) !important; }
+
+html.glass-mode.light .text-gray-900 { color: #000000 !important; }
+html.glass-mode.light .text-gray-500 { color: rgba(0,0,0,0.6) !important; font-weight: 500; }
+html.glass-mode.light .text-gray-400 { color: rgba(0,0,0,0.4) !important; }
+
+/* FAB & Toggles */
+html.glass-mode.light .glass-fab {
+  background-color: #111827 !important;
+  color: white !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2) !important;
+}
+html.theme-default .glass-fab {
+  background-color: #ffffff !important;
+  color: black !important;
+}
+html.glass-mode.light.theme-default .glass-fab {
+  background-color: #000000 !important;
+  color: white !important;
+}
+html.theme-default button[class*="bg-[var(--primary)]"] {
+  background-color: var(--primary) !important;
+}
+
+/* 5. PAGE FLOW ANIMATION (Smooth Transitions) */
+main {
+  animation: pageFlow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.0);
+  will-change: opacity, transform;
+}
+
+@keyframes pageFlow {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Utilities */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background-color: #333; border-radius: 20px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.slide-in-from-bottom { animation: slideUp 0.3s ease-out forwards; }
+
+/* =========================================
+   PRINT LAYOUT FIX (Strict & Clean)
+   ========================================= */
+@media print {
+  aside, nav, .glass-fab, button, .no-print {
+    display: none !important;
+  }
+  body, main, #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+    overflow: visible !important;
+  }
+  .bg-white, .dark\:bg-\[\#1c1c1e\] {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    color: black !important;
+  }
+  .text-white, .text-gray-500, .text-gray-400 {
+    color: black !important;
+  }
+}
